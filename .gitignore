@@ -1,0 +1,20 @@
+# Downloaded dataset (not redistributed; fetch with `python -m ecg_arrhythmia download`)
+data/mitdb/
+data/*.part
+
+# Cached intermediate features (recreated by `run`)
+artifacts/
+
+# Python caches and environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+
+# Report rendering intermediates
+build/
+
+# OS / editor files
+.DS_Store
+Thumbs.db

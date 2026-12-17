@@ -1,0 +1,8 @@
+# Runtime dependencies tested with Python 3.10.8 on Windows 11.
+numpy==2.2.6
+scipy==1.15.3
+pandas==2.3.3
+matplotlib==3.10.9
+scikit-learn==1.7.2
+wfdb==4.3.0
+requests==2.34.2

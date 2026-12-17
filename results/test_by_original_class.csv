@@ -1,0 +1,5 @@
+aami_class,class_name,n,called_veb,called_non_veb,called_veb_percent
+N,Normal / bundle-branch block,44186,232,43954,0.5250531842665097
+S,Supraventricular ectopic,1825,7,1818,0.3835616438356164
+V,Ventricular ectopic,3157,2927,230,92.71460247070003
+F,Fusion of ventricular and normal,384,36,348,9.375

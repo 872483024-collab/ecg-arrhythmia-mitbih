@@ -1,0 +1,27 @@
+feature,importance,group
+qrs_distance_local10_median,0.16997315200577237,Morphology descriptor
+qrs_corr_local10_median,0.15694877618009356,Morphology descriptor
+shape_distance_local10_median,0.11924174687561308,Template-relative morphology
+shape_distance_prev5_median,0.10996283680400162,Template-relative morphology
+power_ratio_1_5hz,0.0808526145371766,Morphology descriptor
+shape_corr_local10_median,0.0626870146156542,Template-relative morphology
+power_ratio_5_15hz,0.05226937813758287,Morphology descriptor
+qrs_energy_norm,0.04276442089049401,Morphology descriptor
+power_ratio_15_40hz,0.036849185804889266,Morphology descriptor
+shape_corr_prev5_median,0.029684442320829677,Template-relative morphology
+rr_prev_to_local_median,0.01762894249161452,Rhythm
+rr_next_minus_prev_s,0.017121246882493564,Rhythm
+rr_next_to_prev_ratio,0.016752133079789892,Rhythm
+qrs_net_area_norm,0.01403321870395863,Morphology descriptor
+rr_next_to_local_median,0.011081540826651002,Rhythm
+rr_prev_s,0.010145289686587814,Rhythm
+p_wave_mean_norm,0.009977827088749702,Morphology descriptor
+qrs_max_abs_slope_per_s,0.009524179580830574,Morphology descriptor
+t_wave_mean_norm,0.005508705551563768,Morphology descriptor
+qrs_amp_mv,0.005086318038698714,Morphology descriptor
+qrs_width_s,0.004792955984823201,Morphology descriptor
+t_wave_abs_mean_norm,0.0045489115977473465,Morphology descriptor
+qrs_zero_crossings,0.004521299733732269,Morphology descriptor
+rr_next_s,0.0029410470851910274,Rhythm
+rr_local_cv,0.0026216847059837216,Rhythm
+rr_local_median_s,0.002481130789477134,Rhythm

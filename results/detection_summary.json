@@ -1,0 +1,32 @@
+{
+  "all_48": {
+    "records": 48,
+    "tp": 109159,
+    "fn": 335,
+    "fp": 393,
+    "n_reference": 109494,
+    "n_detected": 109552,
+    "sensitivity": 0.9969404716240159,
+    "ppv": 0.9964126624799182,
+    "f1": 0.9966764971741096,
+    "macro_record_sensitivity": 0.9972081334649268,
+    "macro_record_ppv": 0.9962047786463462,
+    "min_record_sensitivity": 0.9664429530201343,
+    "min_record_ppv": 0.8792041686404548
+  },
+  "classification_44": {
+    "records": 44,
+    "tp": 100408,
+    "fn": 325,
+    "fp": 387,
+    "n_reference": 100733,
+    "n_detected": 100795,
+    "sensitivity": 0.996773649151718,
+    "ppv": 0.9961605238355077,
+    "f1": 0.9964669921797468,
+    "macro_record_sensitivity": 0.9970592138170873,
+    "macro_record_ppv": 0.9959215753222412,
+    "min_record_sensitivity": 0.9664429530201343,
+    "min_record_ppv": 0.8792041686404548
+  }
+}

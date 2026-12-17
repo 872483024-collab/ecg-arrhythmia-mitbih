@@ -1,0 +1,12 @@
+{
+  "student_name": "Farra",
+  "student_id": "[Please insert Student ID]",
+  "course": "Biomedical Signal Processing",
+  "term": "Fall 2026",
+  "institution": "Huaqiao University",
+  "instructor": "Dr. DUAN Fang",
+  "report_date": "17 December 2026",
+  "report_title": "From ECG Signal to Ventricular Ectopic Beats",
+  "report_subtitle": "A Reproducible Inter-Patient Pan–Tompkins and Machine-Learning Pipeline on the MIT-BIH Arrhythmia Database",
+  "github_url": "https://github.com/872483024-collab/ecg-arrhythmia-mitbih"
+}

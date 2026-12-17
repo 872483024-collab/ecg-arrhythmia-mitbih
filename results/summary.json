@@ -1,0 +1,662 @@
+{
+  "project": "ecg-arrhythmia-mitbih",
+  "task": {
+    "positive_class": "AAMI VEB (symbols V, E, r)",
+    "negative_class": "all other annotated beats (AAMI N, S, F)",
+    "excluded_from_supervised_rows": "AAMI Q (paced/fusion/unclassifiable) and unmatched detections",
+    "decision_rule": "predict V if P(V) >= 0.5"
+  },
+  "dataset": {
+    "name": "MIT-BIH Arrhythmia Database",
+    "version": "1.0.0"
+  },
+  "environment": {
+    "python": "3.10.8",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "wfdb": "4.3.0",
+    "matplotlib": "3.10.9"
+  },
+  "detection_config": {
+    "band_low_hz": 5.0,
+    "band_high_hz": 15.0,
+    "filter_order": 3,
+    "integration_s": 0.15,
+    "candidate_distance_s": 0.2,
+    "refractory_s": 0.25,
+    "t_wave_window_s": 0.36,
+    "t_wave_height_fraction": 0.5,
+    "replacement_ratio": 1.25,
+    "signal_threshold_fraction": 0.1,
+    "searchback_factor": 1.66,
+    "searchback_threshold_fraction": 0.5,
+    "refinement_window_s": 0.1,
+    "match_tolerance_s": 0.15
+  },
+  "feature_config": {
+    "low_hz": 0.5,
+    "high_hz": 40.0,
+    "filter_order": 3,
+    "pre_s": 0.25,
+    "post_s": 0.45,
+    "morphology_hz": 180.0,
+    "rr_history": 10,
+    "qrs_halfwidth_s": 0.09,
+    "qrs_width_window_s": 0.13,
+    "qrs_width_level": 0.12
+  },
+  "detection_summary": {
+    "all_48": {
+      "records": 48,
+      "tp": 109159,
+      "fn": 335,
+      "fp": 393,
+      "n_reference": 109494,
+      "n_detected": 109552,
+      "sensitivity": 0.9969404716240159,
+      "ppv": 0.9964126624799182,
+      "f1": 0.9966764971741096,
+      "macro_record_sensitivity": 0.9972081334649268,
+      "macro_record_ppv": 0.9962047786463462,
+      "min_record_sensitivity": 0.9664429530201343,
+      "min_record_ppv": 0.8792041686404548
+    },
+    "classification_44": {
+      "records": 44,
+      "tp": 100408,
+      "fn": 325,
+      "fp": 387,
+      "n_reference": 100733,
+      "n_detected": 100795,
+      "sensitivity": 0.996773649151718,
+      "ppv": 0.9961605238355077,
+      "f1": 0.9964669921797468,
+      "macro_record_sensitivity": 0.9970592138170873,
+      "macro_record_ppv": 0.9959215753222412,
+      "min_record_sensitivity": 0.9664429530201343,
+      "min_record_ppv": 0.8792041686404548
+    }
+  },
+  "split": {
+    "development_records": [
+      "101",
+      "106",
+      "108",
+      "109",
+      "112",
+      "114",
+      "115",
+      "116",
+      "118",
+      "119",
+      "122",
+      "124",
+      "201",
+      "203",
+      "205",
+      "207",
+      "208",
+      "209",
+      "215",
+      "220",
+      "223",
+      "230"
+    ],
+    "evaluation_records": [
+      "100",
+      "103",
+      "105",
+      "111",
+      "113",
+      "117",
+      "121",
+      "123",
+      "200",
+      "202",
+      "210",
+      "212",
+      "213",
+      "214",
+      "219",
+      "221",
+      "222",
+      "228",
+      "231",
+      "232",
+      "233",
+      "234"
+    ],
+    "paced_records_excluded_from_classification": [
+      "102",
+      "104",
+      "107",
+      "217"
+    ],
+    "n_features": 153,
+    "feature_rows": {
+      "DS1": 50760,
+      "DS2": 49552
+    },
+    "class_distribution": [
+      {
+        "split": "DS1_development",
+        "class": "N",
+        "n": 45722,
+        "percent": 90.07486209613869
+      },
+      {
+        "split": "DS1_development",
+        "class": "S",
+        "n": 916,
+        "percent": 1.8045705279747832
+      },
+      {
+        "split": "DS1_development",
+        "class": "V",
+        "n": 3710,
+        "percent": 7.308904649330181
+      },
+      {
+        "split": "DS1_development",
+        "class": "F",
+        "n": 412,
+        "percent": 0.8116627265563435
+      },
+      {
+        "split": "DS2_evaluation",
+        "class": "N",
+        "n": 44186,
+        "percent": 89.17097190829836
+      },
+      {
+        "split": "DS2_evaluation",
+        "class": "S",
+        "n": 1825,
+        "percent": 3.682999677106878
+      },
+      {
+        "split": "DS2_evaluation",
+        "class": "V",
+        "n": 3157,
+        "percent": 6.371084920891185
+      },
+      {
+        "split": "DS2_evaluation",
+        "class": "F",
+        "n": 384,
+        "percent": 0.7749434937035841
+      }
+    ],
+    "task_distribution": [
+      {
+        "split": "DS1_development",
+        "class": "V",
+        "n": 3710,
+        "percent": 7.308904649330181
+      },
+      {
+        "split": "DS1_development",
+        "class": "non-V",
+        "n": 47050,
+        "percent": 92.69109535066981
+      },
+      {
+        "split": "DS2_evaluation",
+        "class": "V",
+        "n": 3157,
+        "percent": 6.371084920891185
+      },
+      {
+        "split": "DS2_evaluation",
+        "class": "non-V",
+        "n": 46395,
+        "percent": 93.62891507910882
+      }
+    ]
+  },
+  "cv": {
+    "folds": 3,
+    "selection_metric": "pooled out-of-fold F1 at 0.5",
+    "candidates": [
+      {
+        "candidate": "logreg_compact",
+        "model": "logreg",
+        "features": "compact",
+        "n_features": 26,
+        "n": 50760,
+        "positive": 3710,
+        "prevalence": 0.0730890464933018,
+        "tp": 3176,
+        "fp": 5148,
+        "tn": 41902,
+        "fn": 534,
+        "accuracy": 0.8880614657210402,
+        "balanced_accuracy": 0.8733245873089075,
+        "sensitivity_recall": 0.8560646900269542,
+        "specificity": 0.8905844845908608,
+        "precision_ppv": 0.38154733301297455,
+        "f1": 0.5278377929200598,
+        "roc_auc": 0.9620754659692761,
+        "pr_auc": 0.7435372386848766,
+        "brier_score": 0.08394342424226306,
+        "fold_f1_mean": 0.6350168184737658,
+        "fold_f1_std": 0.15824883103687193,
+        "cv_seconds": 0.20460699999966891
+      },
+      {
+        "candidate": "rf_rr",
+        "model": "rf",
+        "features": "rr",
+        "n_features": 8,
+        "n": 50760,
+        "positive": 3710,
+        "prevalence": 0.0730890464933018,
+        "tp": 2258,
+        "fp": 1742,
+        "tn": 45308,
+        "fn": 1452,
+        "accuracy": 0.937076438140268,
+        "balanced_accuracy": 0.7858004474221666,
+        "sensitivity_recall": 0.6086253369272238,
+        "specificity": 0.9629755579171094,
+        "precision_ppv": 0.5645,
+        "f1": 0.5857328145265889,
+        "roc_auc": 0.8993244670033312,
+        "pr_auc": 0.6206191363519584,
+        "brier_score": 0.048786531615186375,
+        "fold_f1_mean": 0.5984884610968032,
+        "fold_f1_std": 0.17979384646077243,
+        "cv_seconds": 3.6659991000051377
+      },
+      {
+        "candidate": "rf_morphology",
+        "model": "rf",
+        "features": "morphology",
+        "n_features": 18,
+        "n": 50760,
+        "positive": 3710,
+        "prevalence": 0.0730890464933018,
+        "tp": 2969,
+        "fp": 982,
+        "tn": 46068,
+        "fn": 741,
+        "accuracy": 0.9660559495665879,
+        "balanced_accuracy": 0.8896990641944825,
+        "sensitivity_recall": 0.8002695417789757,
+        "specificity": 0.9791285866099894,
+        "precision_ppv": 0.7514553277651228,
+        "f1": 0.775094635165122,
+        "roc_auc": 0.9765404155125446,
+        "pr_auc": 0.8406546940188249,
+        "brier_score": 0.027888856627996256,
+        "fold_f1_mean": 0.7495179833174944,
+        "fold_f1_std": 0.04861361543786859,
+        "cv_seconds": 6.150049800002307
+      },
+      {
+        "candidate": "rf_compact",
+        "model": "rf",
+        "features": "compact",
+        "n_features": 26,
+        "n": 50760,
+        "positive": 3710,
+        "prevalence": 0.0730890464933018,
+        "tp": 3105,
+        "fp": 751,
+        "tn": 46299,
+        "fn": 605,
+        "accuracy": 0.9732860520094563,
+        "balanced_accuracy": 0.9104827404464483,
+        "sensitivity_recall": 0.8369272237196765,
+        "specificity": 0.98403825717322,
+        "precision_ppv": 0.8052385892116183,
+        "f1": 0.8207771609833465,
+        "roc_auc": 0.9865567598843922,
+        "pr_auc": 0.9009630299920984,
+        "brier_score": 0.023875177236690706,
+        "fold_f1_mean": 0.8008045036603129,
+        "fold_f1_std": 0.03406059312137049,
+        "cv_seconds": 6.903591700000106
+      },
+      {
+        "candidate": "rf_full_template",
+        "model": "rf",
+        "features": "full",
+        "n_features": 153,
+        "n": 50760,
+        "positive": 3710,
+        "prevalence": 0.0730890464933018,
+        "tp": 3100,
+        "fp": 1726,
+        "tn": 45324,
+        "fn": 610,
+        "accuracy": 0.95397951142632,
+        "balanced_accuracy": 0.8994475682519314,
+        "sensitivity_recall": 0.8355795148247979,
+        "specificity": 0.9633156216790648,
+        "precision_ppv": 0.64235391628678,
+        "f1": 0.7263355201499532,
+        "roc_auc": 0.9754272709825816,
+        "pr_auc": 0.8416933451885369,
+        "brier_score": 0.039249575548591875,
+        "fold_f1_mean": 0.7677813500679359,
+        "fold_f1_std": 0.06834878788036074,
+        "cv_seconds": 23.963594599998032
+      },
+      {
+        "candidate": "hgb_rr",
+        "model": "hgb",
+        "features": "rr",
+        "n_features": 8,
+        "n": 50760,
+        "positive": 3710,
+        "prevalence": 0.0730890464933018,
+        "tp": 2204,
+        "fp": 1495,
+        "tn": 45555,
+        "fn": 1506,
+        "accuracy": 0.9408786446020488,
+        "balanced_accuracy": 0.7811476865524145,
+        "sensitivity_recall": 0.5940700808625337,
+        "specificity": 0.9682252922422955,
+        "precision_ppv": 0.5958367126250338,
+        "f1": 0.5949520853016601,
+        "roc_auc": 0.9011985643534578,
+        "pr_auc": 0.5960132308310361,
+        "brier_score": 0.04715820115820885,
+        "fold_f1_mean": 0.6071437425087797,
+        "fold_f1_std": 0.14493317812167128,
+        "cv_seconds": 3.212994899993646
+      },
+      {
+        "candidate": "hgb_morphology",
+        "model": "hgb",
+        "features": "morphology",
+        "n_features": 18,
+        "n": 50760,
+        "positive": 3710,
+        "prevalence": 0.0730890464933018,
+        "tp": 3153,
+        "fp": 1811,
+        "tn": 45239,
+        "fn": 557,
+        "accuracy": 0.9533490937746257,
+        "balanced_accuracy": 0.9056871310270945,
+        "sensitivity_recall": 0.8498652291105121,
+        "specificity": 0.961509032943677,
+        "precision_ppv": 0.6351732473811442,
+        "f1": 0.7270002305741295,
+        "roc_auc": 0.9780116266746106,
+        "pr_auc": 0.8095505486440788,
+        "brier_score": 0.04007931659932777,
+        "fold_f1_mean": 0.7569370054492156,
+        "fold_f1_std": 0.055775142917724514,
+        "cv_seconds": 1.961829600004421
+      },
+      {
+        "candidate": "hgb_compact",
+        "model": "hgb",
+        "features": "compact",
+        "n_features": 26,
+        "n": 50760,
+        "positive": 3710,
+        "prevalence": 0.0730890464933018,
+        "tp": 3085,
+        "fp": 1350,
+        "tn": 45700,
+        "fn": 625,
+        "accuracy": 0.9610914105594957,
+        "balanced_accuracy": 0.9014217541125888,
+        "sensitivity_recall": 0.8315363881401617,
+        "specificity": 0.971307120085016,
+        "precision_ppv": 0.6956031567080045,
+        "f1": 0.7575199508901166,
+        "roc_auc": 0.9814553422836862,
+        "pr_auc": 0.8575201928990455,
+        "brier_score": 0.03253640311845303,
+        "fold_f1_mean": 0.7712305597293886,
+        "fold_f1_std": 0.02386637769409296,
+        "cv_seconds": 2.191367100000207
+      }
+    ]
+  },
+  "selected_candidate": {
+    "name": "rf_compact",
+    "model": "rf",
+    "features": "compact"
+  },
+  "test_metrics": {
+    "n": 49552,
+    "positive": 3157,
+    "negative": 46395,
+    "prevalence": 0.06371084920891185,
+    "tp": 2927,
+    "fp": 275,
+    "tn": 46120,
+    "fn": 230,
+    "accuracy": 0.9898086858249919,
+    "balanced_accuracy": 0.9606093309223115,
+    "sensitivity_recall": 0.9271460247070004,
+    "specificity": 0.9940726371376226,
+    "precision_ppv": 0.9141161773891318,
+    "f1": 0.9205849976411385,
+    "threshold": 0.5,
+    "roc_auc": 0.9976282970155839,
+    "pr_auc": 0.977436358313666,
+    "brier_score": 0.008091198314483485,
+    "candidate": "rf_compact",
+    "model": "rf",
+    "features": "compact",
+    "n_features": 26,
+    "final_fit_seconds": 4.525135999996564,
+    "decision_threshold": 0.5,
+    "raw_ds2_veb_annotations": 3221,
+    "matched_ds2_veb_rows": 3157,
+    "matched_veb_coverage": 0.9801303942874884,
+    "end_to_end_veb_recall_vs_all_ds2_annotations": 0.9087239987581497,
+    "test_metrics_by_task": {
+      "always_non_veb": {
+        "n": 49552,
+        "positive": 3157,
+        "negative": 46395,
+        "prevalence": 0.06371084920891185,
+        "tp": 0,
+        "fp": 0,
+        "tn": 46395,
+        "fn": 3157,
+        "accuracy": 0.9362891507910881,
+        "balanced_accuracy": 0.5,
+        "sensitivity_recall": 0.0,
+        "specificity": 1.0,
+        "precision_ppv": 0.0,
+        "f1": 0.0,
+        "threshold": 0.5
+      },
+      "always_veb": {
+        "n": 49552,
+        "positive": 3157,
+        "negative": 46395,
+        "prevalence": 0.06371084920891185,
+        "tp": 3157,
+        "fp": 46395,
+        "tn": 0,
+        "fn": 0,
+        "accuracy": 0.06371084920891185,
+        "balanced_accuracy": 0.5,
+        "sensitivity_recall": 1.0,
+        "specificity": 0.0,
+        "precision_ppv": 0.06371084920891185,
+        "f1": 0.1197897892200573,
+        "threshold": 0.5
+      }
+    }
+  },
+  "bootstrap_ci": {
+    "accuracy": {
+      "ci_low": 0.9828770898547436,
+      "ci_high": 0.9957360617014865,
+      "bootstrap_mean": 0.9898471276983442
+    },
+    "balanced_accuracy": {
+      "ci_low": 0.9298069645736483,
+      "ci_high": 0.974677076126967,
+      "bootstrap_mean": 0.958517352855094
+    },
+    "sensitivity_recall": {
+      "ci_low": 0.8707807100746006,
+      "ci_high": 0.9528748508439366,
+      "bootstrap_mean": 0.9229950406651387
+    },
+    "specificity": {
+      "ci_low": 0.9875521445575578,
+      "ci_high": 0.9991297648481832,
+      "bootstrap_mean": 0.9940396650450493
+    },
+    "precision_ppv": {
+      "ci_low": 0.700883525405546,
+      "ci_high": 0.9884697555209737,
+      "bootstrap_mean": 0.8997681734836616
+    },
+    "f1": {
+      "ci_low": 0.7853239929326788,
+      "ci_high": 0.9649672156375311,
+      "bootstrap_mean": 0.9102015895326508
+    }
+  },
+  "feature_importance": [
+    {
+      "feature": "qrs_distance_local10_median",
+      "importance": 0.16997315200577237,
+      "group": "Morphology descriptor"
+    },
+    {
+      "feature": "qrs_corr_local10_median",
+      "importance": 0.15694877618009356,
+      "group": "Morphology descriptor"
+    },
+    {
+      "feature": "shape_distance_local10_median",
+      "importance": 0.11924174687561308,
+      "group": "Template-relative morphology"
+    },
+    {
+      "feature": "shape_distance_prev5_median",
+      "importance": 0.10996283680400162,
+      "group": "Template-relative morphology"
+    },
+    {
+      "feature": "power_ratio_1_5hz",
+      "importance": 0.0808526145371766,
+      "group": "Morphology descriptor"
+    },
+    {
+      "feature": "shape_corr_local10_median",
+      "importance": 0.0626870146156542,
+      "group": "Template-relative morphology"
+    },
+    {
+      "feature": "power_ratio_5_15hz",
+      "importance": 0.05226937813758287,
+      "group": "Morphology descriptor"
+    },
+    {
+      "feature": "qrs_energy_norm",
+      "importance": 0.04276442089049401,
+      "group": "Morphology descriptor"
+    },
+    {
+      "feature": "power_ratio_15_40hz",
+      "importance": 0.036849185804889266,
+      "group": "Morphology descriptor"
+    },
+    {
+      "feature": "shape_corr_prev5_median",
+      "importance": 0.029684442320829677,
+      "group": "Template-relative morphology"
+    },
+    {
+      "feature": "rr_prev_to_local_median",
+      "importance": 0.01762894249161452,
+      "group": "Rhythm"
+    },
+    {
+      "feature": "rr_next_minus_prev_s",
+      "importance": 0.017121246882493564,
+      "group": "Rhythm"
+    },
+    {
+      "feature": "rr_next_to_prev_ratio",
+      "importance": 0.016752133079789892,
+      "group": "Rhythm"
+    },
+    {
+      "feature": "qrs_net_area_norm",
+      "importance": 0.01403321870395863,
+      "group": "Morphology descriptor"
+    },
+    {
+      "feature": "rr_next_to_local_median",
+      "importance": 0.011081540826651002,
+      "group": "Rhythm"
+    },
+    {
+      "feature": "rr_prev_s",
+      "importance": 0.010145289686587814,
+      "group": "Rhythm"
+    },
+    {
+      "feature": "p_wave_mean_norm",
+      "importance": 0.009977827088749702,
+      "group": "Morphology descriptor"
+    },
+    {
+      "feature": "qrs_max_abs_slope_per_s",
+      "importance": 0.009524179580830574,
+      "group": "Morphology descriptor"
+    },
+    {
+      "feature": "t_wave_mean_norm",
+      "importance": 0.005508705551563768,
+      "group": "Morphology descriptor"
+    },
+    {
+      "feature": "qrs_amp_mv",
+      "importance": 0.005086318038698714,
+      "group": "Morphology descriptor"
+    },
+    {
+      "feature": "qrs_width_s",
+      "importance": 0.004792955984823201,
+      "group": "Morphology descriptor"
+    },
+    {
+      "feature": "t_wave_abs_mean_norm",
+      "importance": 0.0045489115977473465,
+      "group": "Morphology descriptor"
+    },
+    {
+      "feature": "qrs_zero_crossings",
+      "importance": 0.004521299733732269,
+      "group": "Morphology descriptor"
+    },
+    {
+      "feature": "rr_next_s",
+      "importance": 0.0029410470851910274,
+      "group": "Rhythm"
+    },
+    {
+      "feature": "rr_local_cv",
+      "importance": 0.0026216847059837216,
+      "group": "Rhythm"
+    },
+    {
+      "feature": "rr_local_median_s",
+      "importance": 0.002481130789477134,
+      "group": "Rhythm"
+    }
+  ],
+  "tolerance_s": 0.15
+}

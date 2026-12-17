@@ -1,0 +1,5 @@
+class,class_name,n_reference,n_detected_tp,coverage
+N,Normal / bundle-branch block,90125,89987,0.9984687933425798
+S,Supraventricular ectopic,2781,2743,0.9863358504135203
+V,Ventricular ectopic,7009,6869,0.9800256812669424
+F,Fusion of ventricular and normal,803,797,0.9925280199252802
